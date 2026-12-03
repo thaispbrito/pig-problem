@@ -1,6 +1,30 @@
 def pig_latin(sentence):
-    # Write your solution here!
-    pass
+
+    # Helper function to process one word
+    def pig_latin_single_word(word):
+
+        vowels = ['a', 'e', 'i', 'o', 'u']
+
+        if word[0].lower() in vowels:
+            return word
+
+        pig_latin_word = word[1:] + word[0] + 'ay'
+
+        return pig_latin_word
+
+    new_sentence = sentence.split()
+    result = []
+
+    for word in new_sentence:
+
+        new_word = pig_latin_single_word(word)       
+        result.append(new_word)
+
+    return " ".join(result)
+
+# Time Complexity: O(n)
+# Space Complexity: O(n)
+            
 
 # Test cases
 assert pig_latin("something") == "omethingsay"
